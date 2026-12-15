@@ -17,6 +17,12 @@ skill is how. Whatever is added follows it.
 - Traces, metrics, and logs use the OpenTelemetry (OTel) API and SDK for the
   language, exported over OTLP. No vendor SDKs or agents in application code;
   where telemetry goes is configuration, not code.
+- A browser app is the exception: it may use a vendor's SDK, such as Grafana
+  Faro or Sentry, behind a boundary. One module sets it up and is the only one
+  that imports it, and the rest of the app calls that module's own functions,
+  such as `reportError` (see the `standards` skill's
+  [layers.md](../standards/references/layers.md)). The rest of this skill
+  still applies to what it sends.
 - Configure it with OTel's standard environment variables
   (`OTEL_SERVICE_NAME`, `OTEL_EXPORTER_OTLP_ENDPOINT`,
   `OTEL_RESOURCE_ATTRIBUTES`) and set `service.name`, `service.version`, and
