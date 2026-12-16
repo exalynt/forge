@@ -11,6 +11,9 @@ Pass each request's `AbortSignal` from the component that starts it (see
 [data.md](data.md)), and describe a list in the app's own terms (see
 [lists.md](lists.md)).
 
+When a prototype has no service to call yet, its data comes from mock
+services instead (see [mock-data.md](mock-data.md)).
+
 ## Vendor SDKs
 
 Using a vendor's SDK is fine, such as Clerk for sign-in, Stripe for payments,
