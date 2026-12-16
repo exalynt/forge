@@ -15,7 +15,9 @@ Pass each request's `AbortSignal` from the component that starts it (see
 
 Using a vendor's SDK is fine, such as Clerk for sign-in, Stripe for payments,
 or Grafana Faro for error reporting. Keep it behind a boundary, so that
-changing vendors means changing one place, not every page that uses it:
+changing vendors means changing one place, not every page that uses it. For
+SDKs, these rules replace the `typescript` skill's one module per resource,
+its `client.ts`, and its types that mirror the service's:
 
 - One module or directory under `src/services/`, named for what it does
   rather than the vendor (`auth`, `payments`, `telemetry`), sets the SDK up
