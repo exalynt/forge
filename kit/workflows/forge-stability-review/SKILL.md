@@ -1,5 +1,5 @@
 ---
-name: stability-review
+name: forge-stability-review
 description: Read-only review of a capability's work against its stability level (prototype, alpha, beta, ga) in a repository that has Docqet, flagging both what the level expects that's missing and premature engineering beyond it. Use to review a capability, a diff, or a promotion against a level, or, after fixes, to verify that an earlier review's findings are resolved. Can run inline or in a subagent.
 ---
 

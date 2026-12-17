@@ -1,5 +1,5 @@
 ---
-name: qa
+name: forge-test-qa
 description: QA a capability end to end against its business rules and stability level, verifying primarily through its acceptance tests and exploring by hand what they don't cover, report the issues found, clarify ambiguous rules and assumptions, then confirm which issues to fix and which business rules to record as acceptance tests before doing either.
 disable-model-invocation: true
 ---
@@ -35,18 +35,18 @@ intention (forge's `AGENTS.md`, "Where intention lives"):
   QA produces its report, writes only the acceptance tests and fixes the user
   approves, and records nothing else.
 
-Either way, the acceptance tests are QA's primary form of verification. QA
-runs them rather than repeating by hand what they cover, uses their scenarios
-to know the rules and what to click through, and explores by hand the happy
-path and what they leave out. Rules QA clarifies or finds uncovered get
-acceptance tests, with the user's approval (see the `testing` skill).
+Either way, the acceptance tests are QA's primary form of verification. QA runs
+them rather than repeating by hand what they cover, uses their scenarios to
+know the rules and what to click through, and explores by hand the happy path
+and what they leave out. Rules QA clarifies or finds uncovered get acceptance
+tests, with the user's approval (see the `forge-conventions-testing` skill).
 
 A library has no acceptance tests unless the user asked for them (see the
-`testing` skill's "Libraries"). There, run its end-to-end tests in their place,
-take its rules from its docs and tests, and walk its public API by hand the
-way a consumer would. Record rules QA settles in the end-to-end tests for a
-core flow and in unit or integration tests for an edge case, as far as the
-level expects them.
+`forge-conventions-testing` skill's "Libraries"). There, run its end-to-end
+tests in their place, take its rules from its docs and tests, and walk its
+public API by hand the way a consumer would. Record rules QA settles in the
+end-to-end tests for a core flow and in unit or integration tests for an edge
+case, as far as the level expects them.
 
 There are two phases. Steps 1–5 find and report issues, propose acceptance
 tests, and change nothing in the project. Steps 6–7 fix only the issues the
@@ -100,11 +100,12 @@ R1. <rule> (stated | assumed; source: <user | Docqet rule:<id> | acceptance test
 ```
 
 Cover who can do what, valid and invalid inputs, states and transitions,
-limits, calculations, what the user sees and when, and what happens on
-failure. A rule is **stated** when a source says so, and **assumed** when you
-inferred it from the code or common sense. Note whether each rule has an
-acceptance test, and whether it's a core rule or an edge case (see the
-`testing` skill), since that decides whether the level expects one.
+limits, calculations, what the user sees and when, and what happens on failure.
+A rule is **stated** when a source says so, and **assumed** when you inferred
+it from the code or common sense. Note whether each rule has an acceptance
+test, and whether it's a core rule or an edge case (see the
+`forge-conventions-testing` skill), since that decides whether the level
+expects one.
 
 Then list the ambiguities: where sources disagree, where they're silent on a
 case that matters, or where the code does something a reasonable person could
@@ -236,10 +237,11 @@ API that behaves correctly doesn't mean the screen does. In the UI, check:
   dialogs and menus fit, navigation is reachable, touch targets stay usable,
   and fixed headers, footers, and action bars don't cover content. Check
   desktop width too, and a tablet width when the layout changes there. The
-  project's responsive conventions, such as the `standards` skill's `responsive.md`, say
-  what's expected; where they apply at every level, so does this check. Set each width with the
-  browser's resize tool, desktop at 1280px or wider. The browser window is
-  sized to fit the user's screen, so its own width isn't a test width.
+  project's responsive conventions, such as the `forge-conventions-standards`
+  skill's `responsive.md`, say what's expected; where they apply at every
+  level, so does this check. Set each width with the browser's resize tool,
+  desktop at 1280px or wider. The browser window is sized to fit the user's
+  screen, so its own width isn't a test width.
 
 A rule the UI enforces must also hold at the API. Hiding a button doesn't
 control access, so call the API directly for each access rule. Capture a
@@ -441,8 +443,9 @@ and, with Docqet, for rules the capability's level expects one for that have
 none (`docqet rubric`). Propose none where the level expects no automated
 tests. Bug fixes, performance, and presentation issues don't get acceptance
 tests of their own: fixing them restores behavior the rule already describes.
-Write the Gherkin as the `testing` skill describes, in the domain's language,
-with Docqet each `Rule:` with its `docqet:verifies` annotation.
+Write the Gherkin as the `forge-conventions-testing` skill describes, in the
+domain's language, with Docqet each `Rule:` with its `docqet:verifies`
+annotation.
 
 With Docqet, also propose what to record in Docqet the kit's way: rules the
 user clarified or stated, gaps QA found that won't be fixed now, and open
@@ -460,9 +463,9 @@ whose answer changes an issue. An issue that hinges on an unanswered question
 can't be fixed yet.
 
 Ask separately which proposed acceptance tests to write, with the Gherkin in
-front of the user. That answer is the explicit approval the `testing` skill
-requires, for those tests as shown, and with Docqet for the rule docs they
-verify. One the user wants reworded gets shown
+front of the user. That answer is the explicit approval the
+`forge-conventions-testing` skill requires, for those tests as shown, and with
+Docqet for the rule docs they verify. One the user wants reworded gets shown
 again before it's written.
 
 With Docqet, ask which of the proposed Docqet records to write. Write only

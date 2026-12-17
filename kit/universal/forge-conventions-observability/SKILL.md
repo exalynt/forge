@@ -1,5 +1,5 @@
 ---
-name: observability
+name: forge-conventions-observability
 description: How to add traces, logs, and metrics with OpenTelemetry in any language or framework - setup, span kinds and database spans, structured logs and their messages, log levels, naming domain metrics and their attributes, and keeping telemetry from ever breaking the app. Use when adding, changing, or reviewing logging, tracing, metrics, or telemetry setup in code. Not needed for work that touches no code.
 paths:
   - "**/*.{go,ts,tsx,js,jsx,mjs,cjs,py,rb,java,kt,rs,php,cs,swift}"
@@ -20,9 +20,9 @@ skill is how. Whatever is added follows it.
 - A browser app is the exception: it may use a vendor's SDK, such as Grafana
   Faro or Sentry, behind a boundary. One module sets it up and is the only one
   that imports it, and the rest of the app calls that module's own functions,
-  such as `reportError` (see the `standards` skill's
-  [layers.md](../standards/references/layers.md)). The rest of this skill
-  still applies to what it sends.
+  such as `reportError` (see the `forge-conventions-standards` skill's
+  [layers.md](../forge-conventions-standards/references/layers.md)). The rest
+  of this skill still applies to what it sends.
 - Configure it with OTel's standard environment variables
   (`OTEL_SERVICE_NAME`, `OTEL_EXPORTER_OTLP_ENDPOINT`,
   `OTEL_RESOURCE_ATTRIBUTES`) and set `service.name`, `service.version`, and

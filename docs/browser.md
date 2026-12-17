@@ -1,8 +1,8 @@
-# Browser tools for qa, ux, and use
+# Browser tools for the test skills
 
-`qa` and `ux` drive a capability through its UI with whichever browser tool
-the agent has. Without one, they report the UI as not verified. `use` needs a
-browser for each person in a test.
+`forge-test-qa` and `forge-test-ux` drive a capability through its UI with
+whichever browser tool the agent has. Without one, they report the UI as not
+verified. `forge-test-usability` needs a browser for each person in a test.
 [Playwright MCP](https://github.com/microsoft/playwright-mcp) gives them that.
 
 ## Setting it up
@@ -23,7 +23,7 @@ that's set).
 Then it prints the command to register, `forge browser server` by forge's
 absolute path, under five names: `playwright`, the one used by default, and
 `playwright-1` through `playwright-4` for when a skill calls for more, such as
-several sign-ins at once or the people in a `use` test. Each is its own
+several sign-ins at once or the people in a usability test. Each is its own
 browser and sign-in.
 
 ## Registering the servers
@@ -81,7 +81,7 @@ Chromium isn't one of the server's options.
   skills close only their own.
 - **Output stays in the project.** The server writes screenshots, snapshots,
   and console logs to `.playwright-mcp/` in the project, and refuses paths
-  outside the project or that folder. `qa`, `ux`, and `use` keep everything
+  outside the project or that folder. The `forge-test-…` skills keep everything
   they create there and add `/.playwright-mcp/` to the project's `.gitignore`
   if it's missing.
 - **It doesn't depend on your shell's PATH.** Setup records Node and the

@@ -33,7 +33,7 @@ func everything(t *testing.T) []skill {
 func isStack(s skill) (string, bool) {
 	parts := strings.Split(s.dir, "/")
 	if len(parts) == 4 && parts[0] == languagesDir && parts[2] == stacksDir {
-		return parts[1], true
+		return conventionSkill(parts[1]), true
 	}
 	return "", false
 }
@@ -175,17 +175,17 @@ func TestInstall(t *testing.T) {
 		t.Errorf("installed languages %v and stacks %v, want [go] and [go/http]", res.Languages, res.Stacks)
 	}
 	for _, dir := range []string{".agents/skills", ".claude/skills"} {
-		for _, f := range []string{"standards/SKILL.md", "testing/SKILL.md", "go/SKILL.md", "go-http/references/pagination.md"} {
+		for _, f := range []string{"forge-git-commit/SKILL.md", "forge-conventions-standards/SKILL.md", "forge-conventions-testing/SKILL.md", "forge-conventions-go/SKILL.md", "forge-conventions-go-http/references/pagination.md"} {
 			if _, err := os.Stat(filepath.Join(root, dir, f)); err != nil {
 				t.Errorf("%s/%s wasn't installed", dir, f)
 			}
 		}
-		if _, err := os.Stat(filepath.Join(root, dir, "go", "stacks")); err == nil {
-			t.Errorf("%s/go has its stacks in it", dir)
+		if _, err := os.Stat(filepath.Join(root, dir, "forge-conventions-go", "stacks")); err == nil {
+			t.Errorf("%s/forge-conventions-go has its stacks in it", dir)
 		}
 	}
 	agents, _ := os.ReadFile(filepath.Join(root, "AGENTS.md"))
-	if !strings.Contains(string(agents), "This repository has `standards` and `go` → `go-http`.") {
+	if !strings.Contains(string(agents), "This repository has `forge-conventions-standards` and `forge-conventions-go` → `forge-conventions-go-http`.") {
 		t.Error("the block doesn't name the conventions installed")
 	}
 	lock, _ := os.ReadFile(filepath.Join(root, agentsLock))
@@ -215,7 +215,8 @@ func TestInstall(t *testing.T) {
 }
 
 // TestOldLock updates an install from before languages, whose stacks were
-// go-http and react.
+// go-http and react, and from before skill names started with forge-. A
+// project's own skill stays, even with a name forge used to have.
 func TestOldLock(t *testing.T) {
 	root := t.TempDir()
 	old := "# forge v0.1.0\n# targets agents\n# stacks go-http react\nimplement\ngo-http\nreact\n"
@@ -224,6 +225,7 @@ func TestOldLock(t *testing.T) {
 		".agents/skills/go-http/SKILL.md":   "old",
 		".agents/skills/react/SKILL.md":     "old",
 		".agents/skills/implement/SKILL.md": "old",
+		".agents/skills/testing/SKILL.md":   "the project's own",
 	} {
 		p := filepath.Join(root, filepath.FromSlash(f))
 		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
@@ -244,11 +246,15 @@ func TestOldLock(t *testing.T) {
 		t.Fatal(err)
 	}
 	for f, want := range map[string]bool{
-		"react":                     false,
-		"go-http/references/ci.md":  true,
-		"go/SKILL.md":               true,
-		"typescript/SKILL.md":       true,
-		"typescript-react/SKILL.md": true,
+		"react":                         false,
+		"go-http":                       false,
+		"implement":                     false,
+		"testing/SKILL.md":              true,
+		"forge-code-implement/SKILL.md": true,
+		"forge-conventions-go-http/references/ci.md":  true,
+		"forge-conventions-go/SKILL.md":               true,
+		"forge-conventions-typescript/SKILL.md":       true,
+		"forge-conventions-typescript-react/SKILL.md": true,
 	} {
 		_, err := os.Stat(filepath.Join(root, ".agents/skills", f))
 		if (err == nil) != want {
@@ -277,16 +283,36 @@ func TestConventions(t *testing.T) {
 		want Want
 		line string
 	}{
-		{Want{}, "This repository has `standards` only."},
-		{Want{Languages: []string{"go"}}, "This repository has `standards` and `go`."},
+		{Want{}, "This repository has `forge-conventions-standards` only."},
+		{Want{Languages: []string{"go"}}, "This repository has `forge-conventions-standards` and `forge-conventions-go`."},
 		{
 			Want{Languages: []string{"go", "typescript"}, Stacks: []string{"go/http", "typescript/react"}},
-			"This repository has `standards`, `go` → `go-http`, and `typescript` → `typescript-react`.",
+			"This repository has `forge-conventions-standards`, `forge-conventions-go` → `forge-conventions-go-http`, and `forge-conventions-typescript` → `forge-conventions-typescript-react`.",
 		},
 	}
 	for _, tt := range tests {
 		if got := conventions(tt.want); got != tt.line {
 			t.Errorf("conventions(%v) = %q, want %q", tt.want, got, tt.line)
+		}
+	}
+}
+
+var skillName = regexp.MustCompile(`^forge-[a-z0-9]+(-[a-z0-9]+)+$`)
+
+// TestSkillNames checks that every skill is named forge-<category>-<action>,
+// and that its SKILL.md gives the name of the folder it's installed in, which
+// agents expect to match.
+func TestSkillNames(t *testing.T) {
+	for _, s := range everything(t) {
+		if !skillName.MatchString(s.name) {
+			t.Errorf("%s isn't named forge-<category>-<action>", s.name)
+		}
+		index, err := readFile(path.Join(s.dir, "SKILL.md"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.HasPrefix(index, "---\nname: "+s.name+"\n") {
+			t.Errorf("%s/SKILL.md isn't named %s", s.dir, s.name)
 		}
 	}
 }

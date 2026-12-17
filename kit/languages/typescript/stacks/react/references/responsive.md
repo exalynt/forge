@@ -1,8 +1,9 @@
 # React: mobile responsive with MUI
 
-For React projects that use MUI, adding to the `standards` skill's
-[responsive.md](../../standards/references/responsive.md). Where this
-project's own code or instructions differ, follow the project.
+For React projects that use MUI, adding to the `forge-conventions-standards`
+skill's
+[responsive.md](../../forge-conventions-standards/references/responsive.md).
+Where this project's own code or instructions differ, follow the project.
 
 - Lay out with MUI's `Grid`, `Stack`, and `Container`, and use responsive
   `sx` values with the theme's breakpoints (`{ xs: …, md: … }`).

@@ -1,8 +1,8 @@
 # Go HTTP: health checks
 
-For Go HTTP APIs, adding to the `standards` skill's
-[health.md](../../standards/references/health.md). Where this project's own
-code or instructions differ, follow the project.
+For Go HTTP APIs, adding to the `forge-conventions-standards` skill's
+[health.md](../../forge-conventions-standards/references/health.md). Where this
+project's own code or instructions differ, follow the project.
 
 ## Pinging providers
 

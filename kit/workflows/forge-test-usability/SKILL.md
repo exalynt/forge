@@ -1,5 +1,5 @@
 ---
-name: use
+name: forge-test-usability
 description: Usability test a product flow the way real people would, with each person played separately, in their own role and browser, working together through the product. Report whether each person could do what they needed and whether the whole flow got done, along with the friction they ran into.
 disable-model-invocation: true
 ---
@@ -7,11 +7,11 @@ disable-model-invocation: true
 # Usability Test
 
 The user's request is the input. It names the flow, and may name an effort
-and the roles, for example "use client onboarding", "use capacity at high
-effort as a client and an engineer", or "use invoices, low effort, as a
-finance admin". A role can name a persona. The effort is `low`, `medium`, or
-`high`, and sets how much time and cost the test spends (see "Effort").
-Without one, use `medium`. If no flow is given, ask.
+and the roles, for example "usability test client onboarding", "usability
+test capacity at high effort as a client and an engineer", or "usability test
+invoices, low effort, as a finance admin". A role can name a persona. The
+effort is `low`, `medium`, or `high`, and sets how much time and cost the test
+spends (see "Effort"). Without one, use `medium`. If no flow is given, ask.
 
 Effort is most of the cost, since each person reads full pages for as long as
 the test runs. Below high, run each person on a smaller, cheaper model, look
@@ -25,11 +25,10 @@ person would know, using the product through their own browser, and working
 with the others as real colleagues would. [role.md](role.md), in this skill's
 directory, is the brief for whoever plays a person.
 
-How easy it was is the `ux` skill's question, and whether the rules hold is
-the `qa` skill's.
-Friction and bugs get reported here when people run into them, but this test
-doesn't look for them. One person is a valid test: skip what's about handoffs
-and messages, and the rest is the same.
+How easy it was is the `forge-test-ux` skill's question, and whether the rules
+hold is the `forge-test-qa` skill's. Friction and bugs get reported here when
+people run into them, but this test doesn't look for them. One person is a
+valid test: skip what's about handoffs and messages, and the rest is the same.
 
 Steps 1–7 test and report, and change nothing in the project. Step 8 only
 decides what happens next. This skill doesn't change code.
@@ -304,8 +303,8 @@ Severities:
   or a workaround outside the product where the product should have done it.
 
 Friction has no severity here and doesn't compete with findings. If there's a
-lot of it around a step, suggest the `ux` skill for that step, and the `qa`
-skill for the bugs.
+lot of it around a step, suggest the `forge-test-ux` skill for that step, and
+the `forge-test-qa` skill for the bugs.
 
 Agents aren't people. They're patient, they read every label, and they don't
 get bored or distracted, so this says more about whether something can be done
@@ -314,10 +313,12 @@ Say so in the report if a finding depends on how a person would really behave.
 
 ## 8. Decide what's next
 
-Ask the user which findings to act on, recommending Blockers and Majors,
-along with the open questions whose answer changes a finding. This skill stops
-there. Suggest the `implement` skill for the chosen findings, and this skill
-again afterwards, with the same scenario, to confirm the flow got through.
+Ask the user which findings to act on, recommending Blockers and Majors, along
+with the open questions whose answer changes a finding. This skill stops there.
+Suggest the `forge-code-implement` skill for the chosen findings, and this
+skill again afterwards, with the same scenario, to confirm the flow got
+through.
 
 If a flow now works, you can also propose it as an acceptance test, as the
-`testing` skill describes, which needs the user's explicit approval.
+`forge-conventions-testing` skill describes, which needs the user's explicit
+approval.

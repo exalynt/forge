@@ -66,9 +66,10 @@ Last checked against each agent's docs on 2026-11-25. These change often.
 - **Agents without their own target read skills through the block.** Claude
   Code doesn't read `.agents/skills/`, so where the `claude` target isn't
   installed, it reads a skill only because forge's block says where it is, and
-  `/implement`, `/qa` and the rest aren't in its slash menu: ask for one by
-  name, such as "use implement". Install `--agent claude` to give it its own
-  copies. The same holds for Aider, Zed, and others that don't load skills.
+  `/forge-code-implement`, `/forge-test-qa` and the rest aren't in its slash
+  menu: ask for one by name, such as "use forge-code-implement". Install
+  `--agent claude` to give it its own copies. The same holds for Aider, Zed,
+  and others that don't load skills.
 - **Gemini CLI reads `AGENTS.md` only with its `context.fileName` setting.**
   Forge doesn't write that setting: `forge status` and `forge agents` say what
   to add.

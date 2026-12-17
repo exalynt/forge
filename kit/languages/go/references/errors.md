@@ -1,8 +1,8 @@
 # Go: errors
 
-For Go projects, adding to the `standards` skill's
-[errors.md](../../standards/references/errors.md). Where this project's own
-code or instructions differ, follow the project.
+For Go projects, adding to the `forge-conventions-standards` skill's
+[errors.md](../../forge-conventions-standards/references/errors.md). Where this
+project's own code or instructions differ, follow the project.
 
 - Export sentinel errors from the services package, named for the outcome:
   `var ErrAppointmentNotFound = errors.New("services: appointment not found")`.

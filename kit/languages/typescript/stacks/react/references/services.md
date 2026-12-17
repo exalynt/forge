@@ -1,8 +1,8 @@
 # React: calling services
 
-For React projects, adding to the `typescript` skill's
-[services.md](../../typescript/references/services.md). Where this project's
-own code or instructions differ, follow the project.
+For React projects, adding to the `forge-conventions-typescript` skill's
+[services.md](../../forge-conventions-typescript/references/services.md). Where
+this project's own code or instructions differ, follow the project.
 
 Pages and components call the service functions. They never call `fetch`,
 build a service's URLs, read status codes, or call an SDK directly.
@@ -19,8 +19,8 @@ services instead (see [mock-data.md](mock-data.md)).
 Using a vendor's SDK is fine, such as Clerk for sign-in, Stripe for payments,
 or Grafana Faro for error reporting. Keep it behind a boundary, so that
 changing vendors means changing one place, not every page that uses it. For
-SDKs, these rules replace the `typescript` skill's one module per resource,
-its `client.ts`, and its types that mirror the service's:
+SDKs, these rules replace the `forge-conventions-typescript` skill's one module
+per resource, its `client.ts`, and its types that mirror the service's:
 
 - One module or directory under `src/services/`, named for what it does
   rather than the vendor (`auth`, `payments`, `telemetry`), sets the SDK up

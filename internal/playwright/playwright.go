@@ -1,5 +1,5 @@
-// Package playwright sets up Playwright MCP once per machine, so the qa, ux and
-// use skills can drive a browser, and runs it for an agent.
+// Package playwright sets up Playwright MCP once per machine, so the
+// forge-test skills can drive a browser, and runs it for an agent.
 //
 // Setup installs @playwright/mcp and Chrome, and records in setup.json where
 // Node and the package are and the flags the server gets. Agents register

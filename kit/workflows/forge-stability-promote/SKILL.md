@@ -1,5 +1,5 @@
 ---
-name: promote
+name: forge-stability-promote
 description: Deliberately promote a capability to a higher stability level (prototype, alpha, beta, ga) in a repository that has Docqet, implementing only the delta the target level requires and recording the new level last.
 disable-model-invocation: true
 ---
@@ -11,7 +11,7 @@ level, and may name an effort and when to review, for example "promote
 room-booking to alpha", "promote room-booking to beta, high effort", or
 "promote room-booking to alpha, no review". The effort is `low`, `medium`, or
 `high`, and sets how much the stability reviews cover, as the
-`stability-review` skill describes. Without one, use `medium`.
+`forge-stability-review` skill describes. Without one, use `medium`.
 
 The review choice is `review both`, `review before`, `review after`, or
 `no review`. Without one, use `review both`: a review before the work finds
@@ -54,15 +54,15 @@ With `review after` or `no review`, skip this review. The delta comes from
 gaps, tradeoffs, and decisions it lists affect, including those on the
 components and mechanisms the capability relies on.
 
-Otherwise, run the `stability-review` skill, in a subagent if your agent can
-run one, otherwise yourself. Give it the capability, the current level, the
+Otherwise, run the `forge-stability-review` skill, in a subagent if your agent
+can run one, otherwise yourself. Give it the capability, the current level, the
 effort, and tell it to review against the **target** level, using
-`docqet rubric --for capability:<id> --to <target>`. At low effort, a
-smaller, cheaper model is fine for it, if your agent lets you choose. Its
-REQUIRED NOW findings are what the target requires. Its UNNECESSARY NOW
-findings exceed even the target. The gaps on the components and mechanisms the
-capability relies on, which the rubric's `--for` output and `docqet touches`
-show, are part of the delta when they affect an outcome the target expects.
+`docqet rubric --for capability:<id> --to <target>`. At low effort, a smaller,
+cheaper model is fine for it, if your agent lets you choose. Its REQUIRED NOW
+findings are what the target requires. Its UNNECESSARY NOW findings exceed even
+the target. The gaps on the components and mechanisms the capability relies on,
+which the rubric's `--for` output and `docqet touches` show, are part of the
+delta when they affect an outcome the target expects.
 
 ## 3. Present the delta
 
@@ -106,8 +106,8 @@ If the delta is large or contains decisions that are the user's to make, such
 as choosing a monitoring stack or a public contract, ask before implementing.
 If it adds or changes acceptance tests or rule docs, show the Gherkin and the
 rule and get explicit approval for them, whatever the delta's size (see the
-`testing` skill). Which outcomes become gaps is the user's call too.
-Otherwise, proceed.
+`forge-conventions-testing` skill). Which outcomes become gaps is the user's
+call too. Otherwise, proceed.
 
 ## 4. Implement only the delta
 
@@ -124,12 +124,12 @@ Otherwise, proceed.
 - Run the relevant tests, linters, and type checks. Fix failures your changes
   caused.
 - Review as the choice says:
-  - **`review both`**: run `stability-review` again to verify the fixes, not
-    to review from scratch. Give it the target level and the first review's
+  - **`review both`**: run `forge-stability-review` again to verify the fixes,
+    not to review from scratch. Give it the target level and the first review's
     findings you set out to fix. Resolve whatever it reports NOT RESOLVED, or
     explain why you can't.
-  - **`review after`**: run `stability-review` as step 2 describes, now on
-    the finished work. Treat its findings as step 2's: fix each REQUIRED NOW
+  - **`review after`**: run `forge-stability-review` as step 2 describes, now
+    on the finished work. Treat its findings as step 2's: fix each REQUIRED NOW
     finding or propose it as a gap, and remove what the delta added that it
     flags UNNECESSARY NOW. Anything it adds to the delta, say so.
   - **`review before`** or **`no review`**: no review. Check the delta

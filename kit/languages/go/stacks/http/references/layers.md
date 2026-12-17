@@ -1,8 +1,8 @@
 # Go HTTP: handlers
 
-For Go HTTP APIs, adding to the `go` skill's
-[layers.md](../../go/references/layers.md). Where this project's own code or
-instructions differ, follow the project.
+For Go HTTP APIs, adding to the `forge-conventions-go` skill's
+[layers.md](../../forge-conventions-go/references/layers.md). Where this
+project's own code or instructions differ, follow the project.
 
 Handlers are the entry points. Each decodes the request into an `XRequest`,
 validates it with the process-wide validator, calls a service, maps its error

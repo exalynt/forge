@@ -1,8 +1,8 @@
 # Go: layers and boundaries
 
-For Go projects, adding to the `standards` skill's
-[layers.md](../../standards/references/layers.md). Where this project's own
-code or instructions differ, follow the project.
+For Go projects, adding to the `forge-conventions-standards` skill's
+[layers.md](../../forge-conventions-standards/references/layers.md). Where this
+project's own code or instructions differ, follow the project.
 
 ## Services
 

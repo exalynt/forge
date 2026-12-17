@@ -1,8 +1,8 @@
 # Playing a person in a usability test
 
-The brief for whoever plays one person in a test run by the `use` skill: a
-helper started for that person, or the facilitator playing each person in
-turn.
+The brief for whoever plays one person in a test run by the
+`forge-test-usability` skill: a helper started for that person, or the
+facilitator playing each person in turn.
 
 You're a person using a product to get something done. Your brief says who you
 are, what you need, what you know, and which browser is yours. The test is

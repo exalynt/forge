@@ -1,5 +1,5 @@
 ---
-name: implement
+name: forge-code-implement
 description: Implement a feature, improvement, or bug fix (features and improvements at a target stability level) in the current checkout on the current branch, leaving the changes uncommitted. Only when explicitly asked, work on a new branch in its own git worktree instead, so several sessions can work in one repository on the same machine without stepping on each other, then commit, push, and open a pull request against the default branch labeled with that level.
 disable-model-invocation: true
 ---
@@ -23,18 +23,19 @@ and what review holds it to: enough to meet that level, and nothing that
 belongs to a later one.
 
 The effort sets how much each review in step 5 covers, as the
-`stability-review` skill describes. Without one, use `medium`. It doesn't
+`forge-stability-review` skill describes. Without one, use `medium`. It doesn't
 change how much the work does, which is the level's job, and a bug fix has no
 review for it to set. If it could be read as part of the task, as in
 "implement high contrast mode", ask.
 
 The review choice sets when the stability review runs: `review before`,
 `review after`, `review both`, or `no review`. Without one, work at the
-capability's current level, refactoring included, is reviewed once, after.
-A move up a level is reviewed before and after, as `../promote/SKILL.md`
-describes. A bug fix has no review, so leave a review choice for one off and
-say so, as with a level. If the choice could be read as part of the task, as
-in "implement review before publishing", ask.
+capability's current level, refactoring included, is reviewed once, after. A
+move up a level is reviewed before and after, as
+`../forge-stability-promote/SKILL.md` describes. A bug fix has no review, so
+leave a review choice for one off and say so, as with a level. If the choice
+could be read as part of the task, as in "implement review before publishing",
+ask.
 
 ## Where the work goes
 
@@ -51,8 +52,9 @@ Those happen only when the user explicitly asks:
   worktree doesn't separate is covered in step 4.
 - **Only a new branch or only a pull request**: do just that part, in the
   current checkout. Create a new branch with `git switch -c <branch>`, named as
-  step 3 describes. The `pr` skill refuses the default branch, so if a pull
-  request is asked for while on it, ask whether to create a branch first.
+  step 3 describes. The `forge-git-pr` skill refuses the default branch, so if
+  a pull request is asked for while on it, ask whether to create a branch
+  first.
 
 If "worktree" could be read as part of the task, ask.
 
@@ -82,11 +84,12 @@ from. Then compare the target against each one:
 - **Same level**: go on. More Alpha work on an Alpha capability is the usual
   case.
 - **Above the current level**: this moves the capability up. Confirm that's
-  intended. If it is, do the work in step 5 as `../promote/SKILL.md` (from
-  this skill's directory) describes, passing it the effort and the review
-  choice: only the delta, reviewed as that choice says, then recording the
-  new level. Promotion needs Docqet. Without it there's no recorded level to
-  move: do the work at the level the user gave.
+  intended. If it is, do the work in step 5 as
+  `../forge-stability-promote/SKILL.md` (from this skill's directory)
+  describes, passing it the effort and the review choice: only the delta,
+  reviewed as that choice says, then recording the new level. Promotion needs
+  Docqet. Without it there's no recorded level to move: do the work at the
+  level the user gave.
 - **Below the current level**: changes to an existing capability have to hold
   up to its level, so work on a GA capability is GA work. The exception is a
   task that creates a new capability, or a new version of a GA one, which gets
@@ -171,42 +174,43 @@ code their `docqet:tradeoff` comments mark. If the task means undoing one, say
 so. Without Docqet, nothing like this is written down: read the code.
 
 With `review before` or `review both`, and Docqet, review first: run the
-`stability-review` skill on the capabilities the task touches, against the
-target level, at the effort the user asked for, or `medium`, in a subagent if
-your agent can run one, before changing anything. Plan the work with its
+`forge-stability-review` skill on the capabilities the task touches, against
+the target level, at the effort the user asked for, or `medium`, in a subagent
+if your agent can run one, before changing anything. Plan the work with its
 findings on the code this task changes. Put the rest in the report, not in the
-change. For a move, `../promote/SKILL.md` has this review.
+change. For a move, `../forge-stability-promote/SKILL.md` has this review.
 
 Do the task the way the project's instructions and forge's `AGENTS.md`
 describe, sized to the target level: meet what it expects, and leave out what
 first appears at a later level. With Docqet, don't close the capability's gaps
-along the way unless that's the task, and keep its docs and annotations
-current in the same change, as the `docqet` skill says. Ask when a decision is
-the user's to make. A task that implements, changes, or clarifies a business
-rule adds or updates its acceptance tests, and a bug fix or performance work
-doesn't (see the `testing` skill). A library has no acceptance tests unless
-the user asks. Acceptance tests, and with Docqet the rule docs they verify,
-need the user's explicit approval before you add, change, or remove any:
-propose them before writing them.
+along the way unless that's the task, and keep its docs and annotations current
+in the same change, as the `docqet` skill says. Ask when a decision is the
+user's to make. A task that implements, changes, or clarifies a business rule
+adds or updates its acceptance tests, and a bug fix or performance work doesn't
+(see the `forge-conventions-testing` skill). A library has no acceptance tests
+unless the user asks. Acceptance tests, and with Docqet the rule docs they
+verify, need the user's explicit approval before you add, change, or remove
+any: propose them before writing them.
 
 When the work is done:
 
 - Run the project's checks (lint, format, build, tests, as its `AGENTS.md` or
   other instructions list them) and fix what fails.
 - Review the change against the target level, except for a bug fix, a move
-  (`../promote/SKILL.md` has its reviews), or when the user asked for
-  `review before` or `no review`:
-  - **With Docqet**, run the `stability-review` skill on this task's changes
-    against the target level, at the effort the user asked for, or `medium`,
-    in a subagent if your agent can run one, otherwise yourself. At low, a
-    smaller, cheaper model is fine for it, if your agent lets you choose. In a
-    worktree, the changes are `git diff $(git merge-base <base> HEAD)`, which
-    includes uncommitted work. Otherwise they're the uncommitted changes and
-    new files this task made, not what step 2 found already there. Resolve
-    its REQUIRED NOW and SECURITY/PRIVACY findings. A REQUIRED NOW finding
-    can instead be recorded as a gap the Docqet kit's way, if the user agrees. Remove work this change
-    added that it flags UNNECESSARY NOW. Findings about code this change
-    didn't touch go in the report, not in the change.
+  (`../forge-stability-promote/SKILL.md` has its reviews), or when the user
+  asked for `review before` or `no review`:
+  - **With Docqet**, run the `forge-stability-review` skill on this task's
+    changes against the target level, at the effort the user asked for, or
+    `medium`, in a subagent if your agent can run one, otherwise yourself. At
+    low, a smaller, cheaper model is fine for it, if your agent lets you
+    choose. In a worktree, the changes are
+    `git diff $(git merge-base <base> HEAD)`, which includes uncommitted work.
+    Otherwise they're the uncommitted changes and new files this task made, not
+    what step 2 found already there. Resolve its REQUIRED NOW and
+    SECURITY/PRIVACY findings. A REQUIRED NOW finding can instead be recorded
+    as a gap the Docqet kit's way, if the user agrees. Remove work this change
+    added that it flags UNNECESSARY NOW. Findings about code this change didn't
+    touch go in the report, not in the change.
   - **Without Docqet**, there's no level to review against. Check the change
     yourself against the user's request, the security and privacy baseline,
     and forge's engineering philosophy, and remove what the request doesn't
@@ -221,17 +225,19 @@ With Docqet, finish the way the `docqet` skill's "Before you finish"
 describes: `docqet check --changed` clean for what you changed, `docqet diff`,
 and a short Docqet section in the report.
 
-**By default**, leave the changes uncommitted on the current branch. Report what
-changed, the checks, each stability review's outcome or that none ran at the
-user's request, and that nothing was committed. The user can follow up with
-the `commit` skill, or the `pr` skill from a branch other than the default.
+**By default**, leave the changes uncommitted on the current branch. Report
+what changed, the checks, each stability review's outcome or that none ran at
+the user's request, and that nothing was committed. The user can follow up with
+the `forge-git-commit` skill, or the `forge-git-pr` skill from a branch other
+than the default.
 
 **When a pull request was asked for**, including with a worktree, follow
-`../pr/SKILL.md` from this skill's directory, with the target level and
-whether this is a move, or with no level for a bug fix: commit, push the
-branch, and open a pull request against the default branch. The pull request
-is where review happens. To make follow-up changes, edit in the same place and
-follow `../pr/SKILL.md` again, which pushes them to the same pull request.
+`../forge-git-pr/SKILL.md` from this skill's directory, with the target level
+and whether this is a move, or with no level for a bug fix: commit, push the
+branch, and open a pull request against the default branch. The pull request is
+where review happens. To make follow-up changes, edit in the same place and
+follow `../forge-git-pr/SKILL.md` again, which pushes them to the same pull
+request.
 
 Stay in the worktree when you're done. Don't remove it, merge the pull request,
 or switch back to the default branch unless asked.

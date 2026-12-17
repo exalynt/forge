@@ -1,8 +1,8 @@
 # Go HTTP: pagination with turn
 
-For Go HTTP APIs, adding to the `standards` skill's
-[pagination.md](../../standards/references/pagination.md). Where this
-project's own code or instructions differ, follow the project.
+For Go HTTP APIs, adding to the `forge-conventions-standards` skill's
+[pagination.md](../../forge-conventions-standards/references/pagination.md).
+Where this project's own code or instructions differ, follow the project.
 
 Pagination goes through `github.com/exalynt/turn`, whose defaults are the
 standard's page sizes.

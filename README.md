@@ -15,23 +15,25 @@ Windsurf, or anything else that reads `AGENTS.md`.
 
 ## What you get
 
-**Workflow skills.** Ask your agent for one by name, such as `/implement` in
-Claude Code or "use implement" elsewhere.
+**Workflow skills.** Ask your agent for one by name, such as
+`/forge-code-implement` in Claude Code or "use forge-code-implement"
+elsewhere.
 
-| Skill              | What it does                                                                      |
-| ------------------ | --------------------------------------------------------------------------------- |
-| `implement`        | Build a feature, improvement, or fix; in its own worktree with a PR when asked    |
-| `commit`           | Commit changes as small, related commits                                          |
-| `pr`               | Commit, push, and open or update a PR labeled with its stability level            |
-| `qa`               | QA a capability end to end against its business rules                             |
-| `ux`               | Try a main flow as a type of user and report where it's hard to use               |
-| `use`              | Usability test a flow, each person played separately in their own browser         |
-| `stability-review` | Review work against a capability's stability level (needs Docqet)                 |
-| `promote`          | Move a capability up a stability level (needs Docqet)                             |
+| Skill                     | What it does                                                                   |
+| ------------------------- | ------------------------------------------------------------------------------ |
+| `forge-code-implement`    | Build a feature, improvement, or fix; in its own worktree with a PR when asked |
+| `forge-git-commit`        | Commit changes as small, related commits                                       |
+| `forge-git-pr`            | Commit, push, and open or update a PR labeled with its stability level         |
+| `forge-test-qa`           | QA a capability end to end against its business rules                          |
+| `forge-test-ux`           | Try a main flow as a type of user and report where it's hard to use            |
+| `forge-test-usability`    | Usability test a flow, each person played separately in their own browser      |
+| `forge-stability-review`  | Review work against a capability's stability level (needs Docqet)              |
+| `forge-stability-promote` | Move a capability up a stability level (needs Docqet)                          |
 
-**Conventions** for how code is built, in layers: `standards`, `testing` and
-`observability` in every install, then the languages (`go`, `typescript`) and
-stacks (`go/http`, `typescript/react`) you choose. See
+**Conventions** for how code is built, in layers: standards, testing and
+observability in every install, then the languages (`go`, `typescript`) and
+stacks (`go/http`, `typescript/react`) you choose. Each is a skill named
+`forge-conventions-…`, which agents load when the work calls for it. See
 [docs/conventions.md](docs/conventions.md).
 
 ## Install the command
@@ -81,13 +83,13 @@ records that with [Docqet](https://github.com/docqet/docqet) (it has a
 and gaps from it, and record what you confirm the Docqet way. Install Docqet's
 kit alongside forge's; neither touches the other.
 
-Without Docqet, the skills take the level and rules from you and record
-nothing beyond the code and tests you approve. `stability-review` and
-`promote` need Docqet and say so without it.
+Without Docqet, the skills take the level and rules from you and record nothing
+beyond the code and tests you approve. The `forge-stability-…` skills need
+Docqet and say so without it.
 
 ## Browser tools
 
-`qa`, `ux` and `use` drive your app in a browser through
+The `forge-test-…` skills drive your app in a browser through
 [Playwright MCP](https://github.com/microsoft/playwright-mcp). Set it up once
 per machine, then register the servers it prints with your agent:
 

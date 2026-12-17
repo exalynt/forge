@@ -1,5 +1,5 @@
 ---
-name: ux
+name: forge-test-ux
 description: Try a capability's main flow, through its UI or API, as a specific type of user, report what it's like for them to use (where they hesitate, get stuck, or do more work than they should), then confirm which findings to act on before changing anything.
 disable-model-invocation: true
 ---
@@ -19,11 +19,12 @@ Effort is most of the cost, since every page read stays in context for the
 rest of the run. Below high, take a full snapshot of a page once, then use
 `browser_find` or a targeted snapshot, as "Effort" says.
 
-A walkthrough asks how it is for this user to get the main flow done. It
-judges experience, not correctness. A flow can be bug-free and still slow,
-confusing, or easy to get wrong. Bugs found along the way get reported, but
-looking for them is the `qa` skill's job. Whether people can get a flow done
-at all, especially several people working together, is the `use` skill's.
+A walkthrough asks how it is for this user to get the main flow done. It judges
+experience, not correctness. A flow can be bug-free and still slow, confusing,
+or easy to get wrong. Bugs found along the way get reported, but looking for
+them is the `forge-test-qa` skill's job. Whether people can get a flow done at
+all, especially several people working together, is the `forge-test-usability`
+skill's.
 
 There are two phases. Steps 1–5 try the capability and report, and change
 nothing in the project. Steps 6–7 change only what the user confirms.
@@ -284,7 +285,7 @@ Works well
 - <what helped this user and should be kept>
 
 Bugs found along the way
-- <behavior that's wrong, not just hard>: suggest the `qa` skill for it
+- <behavior that's wrong, not just hard>: suggest the `forge-test-qa` skill for it
 
 Open questions
 Q1. <question>. Options: A, B. Assumed: A.

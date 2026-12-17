@@ -1,8 +1,8 @@
 # Go: repositories and migrations
 
-For Go projects, adding to the `standards` skill's
-[repositories.md](../../standards/references/repositories.md). Where this
-project's own code or instructions differ, follow the project.
+For Go projects, adding to the `forge-conventions-standards` skill's
+[repositories.md](../../forge-conventions-standards/references/repositories.md).
+Where this project's own code or instructions differ, follow the project.
 
 ## Repositories
 

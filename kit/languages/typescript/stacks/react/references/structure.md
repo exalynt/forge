@@ -1,8 +1,8 @@
 # React: project structure
 
-For React projects, adding to the `standards` skill's
-[structure.md](../../standards/references/structure.md). Where this project's
-own code or instructions differ, follow the project.
+For React projects, adding to the `forge-conventions-standards` skill's
+[structure.md](../../forge-conventions-standards/references/structure.md).
+Where this project's own code or instructions differ, follow the project.
 
 ## Layout
 
@@ -10,7 +10,7 @@ own code or instructions differ, follow the project.
 src/
 ├── components/              # used across the whole app
 ├── services/
-│   ├── acme/                # Acme API calls (see the typescript skill's services)
+│   ├── acme/                # Acme API calls (see forge-conventions-typescript's services)
 │   └── mock/                # only in a mocked-up prototype (see mock-data.md)
 └── pages/
     └── appointments/

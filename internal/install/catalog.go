@@ -14,13 +14,20 @@ import (
 // testing, and observability. A language is languages/<language>/, and a
 // stack under it languages/<language>/stacks/<stack>/, chosen per
 // repository.
+//
+// A skill's name is forge-<category>-<action>. The folders in workflows/ and
+// universal/ have their skill's whole name. A language's and a stack's
+// doesn't, since those are the names --language and --stack take:
+// conventionSkill gives the skill's.
 const (
 	workflowsDir = "workflows"
 	universalDir = "universal"
 	languagesDir = "languages"
 	stacksDir    = "stacks"
 	// standards is the universal skill that languages and stacks build on.
-	standardsDir = "standards"
+	standardsDir = conventionsPrefix + "standards"
+	// conventionsPrefix starts the name of every skill of conventions.
+	conventionsPrefix = "forge-conventions-"
 )
 
 // renamed maps the stack names an earlier forge used to their names now, so
@@ -73,9 +80,10 @@ func StackLanguage(stack string) string {
 	return lang
 }
 
-// stackSkill is the name a stack is installed under: go/http is go-http.
-func stackSkill(stack string) string {
-	return strings.ReplaceAll(stack, "/", "-")
+// conventionSkill is the name a language or stack is installed under: go is
+// forge-conventions-go, and go/http is forge-conventions-go-http.
+func conventionSkill(name string) string {
+	return conventionsPrefix + strings.ReplaceAll(name, "/", "-")
 }
 
 // Languages lists the languages src has, each with its stacks as
@@ -148,25 +156,26 @@ func resolve(src fs.FS, want Want) (Want, []skill, error) {
 		}
 	}
 	for _, l := range langs {
-		skills = append(skills, skill{name: l, dir: path.Join(languagesDir, l), skip: stacksDir})
+		skills = append(skills, skill{name: conventionSkill(l), dir: path.Join(languagesDir, l), skip: stacksDir})
 	}
 	for _, s := range stacks {
 		lang, name, _ := strings.Cut(s, "/")
-		skills = append(skills, skill{name: stackSkill(s), dir: path.Join(languagesDir, lang, stacksDir, name)})
+		skills = append(skills, skill{name: conventionSkill(s), dir: path.Join(languagesDir, lang, stacksDir, name)})
 	}
 	return want, skills, nil
 }
 
 // conventions is the line the block gives for what this repository has
-// installed, such as "`standards`, `go` → `go-http`, and `typescript`".
+// installed, such as "`forge-conventions-standards` and
+// `forge-conventions-go` → `forge-conventions-go-http`".
 func conventions(want Want) string {
 	parts := []string{"`" + standardsDir + "`"}
 	for _, l := range want.Languages {
-		part := "`" + l + "`"
+		part := "`" + conventionSkill(l) + "`"
 		var under []string
 		for _, s := range want.Stacks {
 			if StackLanguage(s) == l {
-				under = append(under, "`"+stackSkill(s)+"`")
+				under = append(under, "`"+conventionSkill(s)+"`")
 			}
 		}
 		if len(under) > 0 {
@@ -175,7 +184,7 @@ func conventions(want Want) string {
 		parts = append(parts, part)
 	}
 	if len(parts) == 1 {
-		return "This repository has `standards` only."
+		return "This repository has `" + standardsDir + "` only."
 	}
 	last := len(parts) - 1
 	list := strings.Join(parts[:last], ", ")

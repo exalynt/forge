@@ -1,14 +1,14 @@
 # Go: tests
 
-For Go projects, adding to the `testing` skill, which says when to write
-tests and what each kind covers. Where this project's own code or instructions
-differ, follow the project.
+For Go projects, adding to the `forge-conventions-testing` skill, which says
+when to write tests and what each kind covers. Where this project's own code or
+instructions differ, follow the project.
 
 ## Levels
 
 Unit and integration tests are Go, separated by build tags so each suite runs
-on its own. A stack skill says how end-to-end tests run, such as `go-http`'s;
-a library's are below.
+on its own. A stack skill says how end-to-end tests run, such as
+`forge-conventions-go-http`'s; a library's are below.
 
 | Level | Tool and location | Run with | Covers |
 | --- | --- | --- | --- |
@@ -19,13 +19,13 @@ a library's are below.
 
 Acceptance tests are Gherkin run with
 [godog](https://github.com/cucumber/godog), Cucumber's Go implementation, at
-every level (see the `testing` skill):
+every level (see the `forge-conventions-testing` skill):
 
 - Every acceptance test lives in `tests/acceptance/`, one Go package,
   whatever level proves it. The `.feature` files go in
   `tests/acceptance/features/`, one per feature or area of the domain. With
   Docqet, each `Rule:` carries its `docqet:verifies` annotation, as the
-  `testing` skill describes.
+  `forge-conventions-testing` skill describes.
 - One `TestAcceptance` function runs them all, in a test file with the
   `acceptance` build tag, through `godog.TestSuite` with `TestingT: t`. The
   tag keeps them out of the unit and integration suites, and
@@ -38,8 +38,8 @@ every level (see the `testing` skill):
 
 ## Libraries
 
-A Go module other projects import has no acceptance tests, and its
-end-to-end tests are Go (see the `testing` skill's "Libraries"):
+A Go module other projects import has no acceptance tests, and its end-to-end
+tests are Go (see the `forge-conventions-testing` skill's "Libraries"):
 
 - They live in `tests/e2e/`, tagged `//go:build e2e`, in a package that
   imports the library by its module path and uses only what it exports.

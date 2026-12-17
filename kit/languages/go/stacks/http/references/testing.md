@@ -1,8 +1,8 @@
 # Go HTTP: tests
 
-For Go HTTP APIs, adding to the `go` skill's
-[testing.md](../../go/references/testing.md). Where this project's own code or
-instructions differ, follow the project.
+For Go HTTP APIs, adding to the `forge-conventions-go` skill's
+[testing.md](../../forge-conventions-go/references/testing.md). Where this
+project's own code or instructions differ, follow the project.
 
 ## End-to-end tests
 

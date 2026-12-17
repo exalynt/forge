@@ -10,7 +10,7 @@ import (
 func BrowserCommand() *cli.Command {
 	return &cli.Command{
 		Name:  "browser",
-		Usage: "Set up and run Playwright MCP, the browsers qa, ux, and use drive, once per machine",
+		Usage: "Set up and run Playwright MCP, the browsers the forge-test skills drive, once per machine",
 		Commands: []*cli.Command{
 			browser.SetupCommand(),
 			browser.ServerCommand(),

@@ -1,5 +1,5 @@
 ---
-name: testing
+name: forge-conventions-testing
 description: How to write and organize tests in any language or framework - unit, integration, and end-to-end tests, acceptance tests of business rules in Gherkin with Cucumber, libraries, suite isolation, and test data - and when acceptance tests need a person's approval. Use when writing, changing, reviewing, or placing tests in code, or when a test fails. Not needed for work that touches no code.
 paths:
   - "**/*.{go,ts,tsx,js,jsx,mjs,cjs,py,rb,java,kt,rs,php,cs,swift,feature}"

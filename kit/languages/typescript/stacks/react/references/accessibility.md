@@ -1,9 +1,10 @@
 # React: accessibility with MUI
 
-For React projects that use MUI, adding to the `standards` skill's
-[accessibility.md](../../standards/references/accessibility.md). Where this
-project's own code or instructions differ, follow the project. These apply at
-every stability level.
+For React projects that use MUI, adding to the `forge-conventions-standards`
+skill's
+[accessibility.md](../../forge-conventions-standards/references/accessibility.md).
+Where this project's own code or instructions differ, follow the project. These
+apply at every stability level.
 
 MUI's components are accessible when used for what they're for. Most of this
 is not working against them.

@@ -1,5 +1,5 @@
 ---
-name: commit
+name: forge-git-commit
 description: Commit working tree changes as a series of small, related commits that keep git history clean. Scope is either everything uncommitted or only what this session changed.
 disable-model-invocation: true
 ---

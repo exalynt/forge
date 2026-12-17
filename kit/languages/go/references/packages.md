@@ -1,8 +1,8 @@
 # Go: preferred packages
 
-For Go projects, adding to the `standards` skill's
-[packages.md](../../standards/references/packages.md). Where this project's
-own code or instructions differ, follow the project.
+For Go projects, adding to the `forge-conventions-standards` skill's
+[packages.md](../../forge-conventions-standards/references/packages.md). Where
+this project's own code or instructions differ, follow the project.
 
 - `github.com/urfave/cli/v3`: the binary's commands (see
   [commands.md](commands.md))

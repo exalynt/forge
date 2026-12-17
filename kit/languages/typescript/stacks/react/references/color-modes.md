@@ -1,8 +1,9 @@
 # React: light and dark mode with MUI
 
-For React projects that use MUI, adding to the `standards` skill's
-[color-modes.md](../../standards/references/color-modes.md). Where this
-project's own code or instructions differ, follow the project.
+For React projects that use MUI, adding to the `forge-conventions-standards`
+skill's
+[color-modes.md](../../forge-conventions-standards/references/color-modes.md).
+Where this project's own code or instructions differ, follow the project.
 
 ## Theme setup
 

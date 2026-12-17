@@ -24,10 +24,10 @@ src/services/mock/
 Appointments and customers are example resources.
 
 - Each resource gets one service module and one data file, with the same name.
-- The service module follows the `typescript` skill's
-  [services.md](../../typescript/references/services.md): it declares the
-  resource's types and exports `listAppointments`, `getAppointment`, and so
-  on. Add only the operations the prototype uses.
+- The service module follows the `forge-conventions-typescript` skill's
+  [services.md](../../forge-conventions-typescript/references/services.md): it
+  declares the resource's types and exports `listAppointments`,
+  `getAppointment`, and so on. Add only the operations the prototype uses.
 - The data file is JSON, shaped like the response a real API would send, so
   it can't hold anything an API couldn't, such as a `Date` or `undefined`.
   Dates are ISO 8601 strings.
@@ -67,8 +67,9 @@ data generation library, or a flag that switches between mock and real.
 ## Say what's mocked
 
 When you report the work, name what's mocked and that changes are lost on
-reload. With Docqet, propose a gap on the capability that says so. `qa`
-accepts a mock only when the user or a gap or tradeoff names it.
+reload. With Docqet, propose a gap on the capability that says so.
+`forge-test-qa` accepts a mock only when the user or a gap or tradeoff names
+it.
 
 ## Replacing a mock
 

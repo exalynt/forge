@@ -1,8 +1,8 @@
 # Go HTTP: preferred packages
 
-For Go HTTP APIs, adding to the `go` skill's
-[packages.md](../../go/references/packages.md). Where this project's own code
-or instructions differ, follow the project.
+For Go HTTP APIs, adding to the `forge-conventions-go` skill's
+[packages.md](../../forge-conventions-go/references/packages.md). Where this
+project's own code or instructions differ, follow the project.
 
 - `github.com/go-chi/chi/v5`: routing and middleware
 - `github.com/go-chi/render`: JSON responses and status codes

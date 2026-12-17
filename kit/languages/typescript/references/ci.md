@@ -1,8 +1,8 @@
 # TypeScript: CI
 
-For TypeScript projects, adding to the `standards` skill's
-[ci.md](../../standards/references/ci.md). Where this project's own code or
-instructions differ, follow the project.
+For TypeScript projects, adding to the `forge-conventions-standards` skill's
+[ci.md](../../forge-conventions-standards/references/ci.md). Where this
+project's own code or instructions differ, follow the project.
 
 ## Scripts
 

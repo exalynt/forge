@@ -1,8 +1,8 @@
 # Go: configuration
 
-For Go projects, adding to the `standards` skill's
-[config.md](../../standards/references/config.md). Where this project's own
-code or instructions differ, follow the project.
+For Go projects, adding to the `forge-conventions-standards` skill's
+[config.md](../../forge-conventions-standards/references/config.md). Where this
+project's own code or instructions differ, follow the project.
 
 - A `config` package holds a single `Config` struct, built by `config.New()`
   from environment variables. Nothing else calls `os.Getenv`.

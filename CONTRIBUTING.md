@@ -61,6 +61,16 @@ there reaches every project on its next `forge update`.
 
 - **Skills are instructions for agents.** Write them as plainly as you would
   for a new engineer: say what to do and when, not just what's true.
+- **Skills are named `forge-<category>-<action>`**, in lowercase letters,
+  numbers, and hyphens, such as `forge-git-commit`. The name is the same for
+  every agent: the skill's `name`, the folder it's installed in, and what
+  people type. Use an existing category where one fits:
+  - `code`: writing code.
+  - `git`: commits and pull requests.
+  - `test`: trying out what was built.
+  - `stability`: a capability's stability level.
+  - `conventions`: how code is built. These have a topic, language, or stack in
+    place of an action, such as `forge-conventions-go-http`.
 - **Conventions are layered.** A language or stack only adds to or narrows
   the layer above it, never restates it, and a topic keeps the same file name
   in every layer. A new topic file needs a link from each language and stack

@@ -1,5 +1,5 @@
 ---
-name: pr
+name: forge-git-pr
 description: Commit the current branch's changes, push the branch, and open a pull request against the default branch, labeled and described with the stability level it should be reviewed under (bug fixes have none), or update the open one with new commits.
 disable-model-invocation: true
 ---
@@ -13,8 +13,8 @@ so the one review holds it to. A bug fix takes no level. Asked for a draft, open
 the pull request as a draft. Otherwise it opens ready for review.
 
 Without a level, and unless the branch is a bug fix, use the one the
-`implement` skill settled earlier in this session, or the open pull request's
-`stability:` label. Failing those:
+`forge-code-implement` skill settled earlier in this session, or the open pull
+request's `stability:` label. Failing those:
 
 - **With Docqet** (see forge's `AGENTS.md`, "Where intention lives"), run
   `docqet touches --base origin/<default>` and use the strictest level among
@@ -32,23 +32,23 @@ update, its pull request. Do this in the main session, without subagents.
   `git symbolic-ref --short refs/remotes/origin/HEAD` for the default branch.
 - If the current branch is the default branch, or HEAD is detached, stop.
   Changes for a pull request belong on their own branch, for example from the
-  `implement` skill in a worktree.
+  `forge-code-implement` skill in a worktree.
 - Run `gh auth status`. If it isn't authenticated, stop and tell the user
   (`gh auth login`, or replace an invalid `GITHUB_TOKEN` in the environment).
   Don't try to log in yourself.
 - See whether the branch already has a pull request:
   `gh pr view --json url,state,isDraft,labels`. If it's merged or closed,
   stop and ask. New work needs a new branch.
-- With Docqet, if the `implement` skill didn't already settle the level,
-  compare the level against the current level of the capabilities the
-  branch touches, as `implement` step 1 (`../implement/SKILL.md`) describes.
-  If it's above their current level without recording the move, or below it,
-  ask before going on.
+- With Docqet, if the `forge-code-implement` skill didn't already settle the
+  level, compare the level against the current level of the capabilities the
+  branch touches, as `forge-code-implement` step 1
+  (`../forge-code-implement/SKILL.md`) describes. If it's above their current
+  level without recording the move, or below it, ask before going on.
 
 ## 2. Commit
 
-Group and commit the uncommitted changes as `../commit/SKILL.md` (from this
-skill's directory) describes in its steps 1–6:
+Group and commit the uncommitted changes as `../forge-git-commit/SKILL.md`
+(from this skill's directory) describes in its steps 1–6:
 
 - In a worktree created for this task, every uncommitted change in it is in
   scope.

@@ -1,9 +1,9 @@
 # TypeScript: services
 
-For TypeScript projects, adding to the `standards` skill's
-[layers.md](../../standards/references/layers.md). Where this project's own
-code or instructions differ, follow the project. Put new code in this layout.
-Don't move existing code into it unless asked.
+For TypeScript projects, adding to the `forge-conventions-standards` skill's
+[layers.md](../../forge-conventions-standards/references/layers.md). Where this
+project's own code or instructions differ, follow the project. Put new code in
+this layout. Don't move existing code into it unless asked.
 
 A service is an external API or SDK the app talks to, over HTTP REST or
 otherwise: the Acme API, Stripe, and so on. Each one gets a directory under
